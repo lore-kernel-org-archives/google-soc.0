@@ -1,101 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795687231;
-	b=rqg+sY04bWe6y7AgmEdD7o7dM1R0yKuJp6MSJ+e42/WxoqnLNQ+uakLmluq1j70c+V3G
-	 wpu0xOyGTQaqpMglsxKKB2VkakAni7HXlPu1OdK4xge4pULKvue8O6owSBX3aZrSZAJVA
-	 ilGsaFWNky/RCJ2933ivgDQD2i8OnbyjPu9lAo2Nu9bHi8IuLbRsXiC5aJX8OAZ0LyCuJ
-	 1o87Ejr1KSg++f2bMJ7yC3MQcUm8uM5Ftji9C6385l02AK6kRXHQGceNWEIoePXMcTKjS
-	 YtndTyIuJfDjaZsZPONxUrtcodkeBqZe/tetgeJgvpUJfrQjhVRh+qPdt1E15Lj4GcQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795687231;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 User-Agent:MIME-Version;
-	bh=q2mecaHdf9fQt6uFtB3JOo6SnHGQnL+J6Uhto1mX8V4=;
-	b=dUBEjNuE+TLY4qB6RTayAoALjBlbOV2Ke0GRTyPCwYcIIuEtXH63uPRSBcBJ0OcRkZ0h
-	 SUR8uW9nqT4BNsFHB2uULT1l7nwCos4SFTDyMvBKEOeqsLrH6x7BZdf8Nmvy0FnHyFPLW
-	 KC5lCgMVOjCK6IAsKBcL0AWtAHRST3l/nFqIOd0MlENVlh/T6GbS6ksIihj2P+IakZ4++
-	 PNzSXQQJXtgp+fhXbENTwpueLCIvc/DuvZuwe/VFjcE5BamS3XT5EB0B4Y5CoDdBkGB2q
-	 GoCTG4Cpj+vQaYkRNcnVehbENHwWptvZblG66Dh2ODqmmSNXZpoAngf4c5GfbrZ/eQQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=E2nkLJu8;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796656976;
+	b=UG86zVaPqGk0Cw98bpudfYkDoCpeJWsFEjw/y7ADF4pQJ3qlMzq6rUfq5i5pk8cVVVPY
+	 47pQSbfc4pevmju7RnxLzip++GssO/e2UHy0L/p5Ee3IOa84lDEkhwRbKm7jjwUXNA7rM
+	 dAQOO8zNJAs0X0Elso1NlSlj1AaRAASxooBB3oS9MzsqSTSRqZz2L6AnZRXYvj8PKhiY1
+	 Z10QlVuQdro/0Ez/2rj+rQcskpauVzdO+P3+EzJvcxF6YnnfimGiWdgA5etMzr3NHsHcQ
+	 7eDhDIyjDLyDfmKqEOEDYT5hNHPm3QwN4MZ6Ff/N/5RQ46A3/+eLRk710615gNukTBA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796656976;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=7SAMB7wiFK/atdS7m+cpRNeXki1DH1ECosyFdSPwmJg=;
+	b=fn8Pu7RZu0mLf7du4bIs2hCEsOkavpjyZs/sPveR5UliLMai3SNDw9OAvQvFIL3FHURn
+	 9orcxHho0NHtzVSkp8ddYPYa/QlqRqEld2685OuF4arVYHxIUzsTrsV3v4kjtCTOYTZ8l
+	 tC19uJsuLZwY70VcntMXECGNrKNvstRmVFWQZUmduRwHZsj1Con7HvkLL/ltJTrUrKC4d
+	 k+sgqcUomxTzjjTwue20wI+VJteFAHHUHh3qD4vyV97wSM0IITx/+7F6W8Ah/kbZa954j
+	 5I9o9WmLvGvcnsZre0FiTu4uNS/2gyTi7ZeRD8YRu3bOWu/ClpGsYEL/ydJD/Myl0mA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cGTEnfNC;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7113606A31C
-	for <google-soc@lists.linux.dev>; Thu, 26 Nov 2026 10:00:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7113606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42188606A685;
+	Mon,  7 Dec 2026 15:22:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=E2nkLJu8
-Received: from [IPv6:2a0a:edc0:0:900:1d::4e] (lupine.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::4e])
-	(Authenticated sender: pza@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 3062F200509;
-	Thu, 26 Nov 2026 11:00:27 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1795687227;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=q2mecaHdf9fQt6uFtB3JOo6SnHGQnL+J6Uhto1mX8V4=;
-	b=E2nkLJu8uEfaPkMO+WNZl7KByQ7wd17jFeir36TfrYvQxbfFKC7mn2SdTAalXdGoaa2ZmX
-	4JdaOx+npG715reCsbR4dqlTOdAhV8XxUMxPAVhifDuL7NIW999vC1SXMStE2T4J1Qyuue
-	wH7HPosPfk522LVvVeI0DhpI8n1UkwymWyW5FjEOB3ne4Tr3hfd4c4JyIhyW7mrNfZ6Yyr
-	YEMwxxw+xpvmpjaLvvWb3e13r5hSYOVKAgLvp23gvm7kpUNJtj7UTG1HeEDxMugxEkKLmA
-	DzPgwizW2yWZHh4Cjdyyk6ZugjJLAFSmbay1dQGQJVh6ynP4voaDmCXb9xt25w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1795687227;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=q2mecaHdf9fQt6uFtB3JOo6SnHGQnL+J6Uhto1mX8V4=;
-	b=FE0vI8qUEgOEZFKbIBM0XdrhW/hSbyHWJ79sdSHrsOnIVg9JEElEXBugFVTnApGxcIFa7G
-	Wue4egM96zYl+LHmjwCZWd8cH1JvD4fGUp2BNUcsKW7KeqGlECqkUe3YOKg0dBdRHcqH8B
-	xehcEpC+OMFHPxEOGXEywsiSKKbqf014iK9FsG18lWx0/XBf9LNJpEe4n6Uzrd10g0vBo1
-	QzCfZpwxO9juycrNaJDMumwinDvIQBiKp8shIONQe8lRT7fgnDC1xY9uGvGRflNo35fwcR
-	CrNeELb7j1xccXRj/53szIGDZ7MjEDL49PqzujbKBUcC9uQ1Ec4cl3pg/JbMYA==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=pza@pengutronix.de smtp.mailfrom=p.zabel@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1795687227; a=rsa-sha256;
-	cv=none;
-	b=VNKAcbU6083evAYtgG/4DbGEJvDmbeaURvQyZkqMuPvl3kT6NFUlGfwrj14ied8bMDmGsK
-	1nd8XCpCfywUpvxt6Au1HrWlkK9V+ujelfUgjVJme3TKo2WX51GbHeQUN2f6+ZssaL+Cvw
-	jVFVZIrrzbRYtsqnHcmYFbKCYUT1VQzHDacWYk7TY6rBCSZNLAET3rpVHCvqCsr7acPb5o
-	/5pi015kNzKdfOLW6rpZi2T620SePC75+kmFWGpWl8si/nqfvUhDKd+qwgUhBaxgXG8++s
-	iNrMfHtbfyiBxB3FcQXdd0c0imCObGH4V4h8A/FeZdcfswD8UykmGrHKvBJTFA==
-Message-ID: <66d5a395e692387ff39669b60f803cde8f97affe.camel@pengutronix.de>
-Subject: Re: [PATCH v2 5/9] reset: google: Add CPM reset driver
-From: Philipp Zabel <p.zabel@pengutronix.de>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cGTEnfNC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A234D1F00A2E;
+	Mon,  7 Dec 2026 15:22:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796656975;
+	bh=7SAMB7wiFK/atdS7m+cpRNeXki1DH1ECosyFdSPwmJg=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=cGTEnfNCLFzYk0lYfr+i9rZlOALHElujPLo1Nq4gViCWU0kUONqK6Bp3vD/nud1Kd
+	 hPKP6ZxP8TKlk0LWiuW/ZaWsASL44PSw6F0bRT8jhMrbEogPB6m5lE3Fo/6OQmX8rM
+	 Iyhio3pUaT0duYdJH8qyojaQ73l9lHnXZbat2DTD0+NDdaTjNk0rQuFp7JOCfwWk11
+	 tVymEBxiF3ExwOMn/XfOhMn2AFqi8+FF6uwmi3NJ4/aXm1NpqJX6D4t+qBKAgEorWk
+	 mnNjPHWeXfxIkYkKBRtr+8/nQeoJvck2nAkQoDyBMT7SR6XfnxNQ7HQ1LkFWfkOhn3
+	 0woedi9eGCOtQ==
+Date: Mon, 7 Dec 2026 09:22:53 -0600
+From: "Rob Herring (Arm)" <robh@kernel.org>
 To: Brian Norris <briannorris@chromium.org>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
-  Conor Dooley <conor+dt@kernel.org>, Stephen Boyd <sboyd@kernel.org>, Brian
- Masney <bmasney+clk@redhat.com>,  Jerome Brunet <jbrunet+clk@baylibre.com>,
- Thomas Gleixner <tglx@kernel.org>, Ulf Hansson <ulfh@kernel.org>,  Peter
- Griffin <peter.griffin@linaro.org>, Tudor Ambarus
- <tudor.ambarus@linaro.org>,  =?ISO-8859-1?Q?Andr=E9?= Draszik	
- <andre.draszik@linaro.org>, linux-arm-kernel@lists.infradead.org, 
-	linux-kernel@vger.kernel.org, Radu Rendec <radu@rendec.net>, Jakub
- =?UTF-8?Q?G=C5=82owacki?=	 <jglow@google.com>, linux-clk@vger.kernel.org,
- Douglas Anderson	 <dianders@chromium.org>, devicetree@vger.kernel.org,
- linux-pm@vger.kernel.org,  Mariano Marciello <mmarciello@google.com>,
- google-soc@lists.linux.dev
-Date: Thu, 26 Nov 2026 11:00:27 +0100
-In-Reply-To: <awcz1aP6xcL6G2t4@google.com>
+Cc: linux-pm@vger.kernel.org, Peter Griffin <peter.griffin@linaro.org>,
+	Jakub =?utf-8?B?R8WCb3dhY2tp?= <jglow@google.com>,
+	Tudor Ambarus <tudor.ambarus@linaro.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>, linux-clk@vger.kernel.org,
+	google-soc@lists.linux.dev, Brian Masney <bmasney+clk@redhat.com>,
+	linux-kernel@vger.kernel.org,
+	=?iso-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>,
+	Mariano Marciello <mmarciello@google.com>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Thomas Gleixner <tglx@kernel.org>, Ulf Hansson <ulfh@kernel.org>,
+	Stephen Boyd <sboyd@kernel.org>,
+	linux-arm-kernel@lists.infradead.org,
+	Douglas Anderson <dianders@chromium.org>,
+	Radu Rendec <radu@rendec.net>, devicetree@vger.kernel.org
+Subject: Re: [PATCH v2 1/9] dt-bindings: power: google: Add Google Tensor CPM
+Message-ID: <179665697343.20393.2474874551668736529.robh@kernel.org>
 References: <20261125000349.3385325-1-briannorris@chromium.org>
-	 <20261124160343.v2.5.I0b1ad34a718a9b5f667d2481041970ea45989dd3@changeid>
-	 <f89e293688feb3f9bcdce0f1b6fed0ee424e5cd8.camel@pengutronix.de>
-	 <awcz1aP6xcL6G2t4@google.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-0+deb13u1 
+ <20261124160343.v2.1.Ib692ddd35c1dbea1757d9b1db6c1c7e938fc4ea6@changeid>
 X-Mailing-List: google-soc@lists.linux.dev
 List-Id: <google-soc.lists.linux.dev>
 List-Post: <mailto:google-soc@lists.linux.dev>
@@ -105,69 +71,87 @@ List-Unsubscribe: <mailto:google-soc+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:google-soc+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261124160343.v2.1.Ib692ddd35c1dbea1757d9b1db6c1c7e938fc4ea6@changeid>
 
-On Mi, 2026-11-25 at 11:15 -0800, Brian Norris wrote:
-> On Wed, Nov 25, 2026 at 09:48:04AM +0100, Philipp Zabel wrote:
-> > On Di, 2026-11-24 at 16:03 -0800, Brian Norris wrote:
-> > > Google Tensor SoCs (used on Pixel phones) manage many resources
-> > > (including resets) using a Central Power Manager (CPM) co-processor. =
-We
-> > > communicate with CPM using mailboxes, abstracted in the
-> > > devm_cpm_get_handle(), etc., API.
-> > >=20
-> > > For posterity, I list a summary of changes made relative to the
-> > > downstream Pixel driver:
-> > >=20
-> > > * Switch to auxiliary bus, as a child of a CPM device
-> > >=20
-> > > * Use devm more heavily
-> > >=20
-> > > * Avoid representing each reset as its own Device Tree node.
-> > >=20
-> > > Signed-off-by: Brian Norris <briannorris@chromium.org>
-> > > ---
-> > >=20
-> > > Changes in v2:
-> > >  * Rename symbols from goog_cpm_rst_* to cpm_reset_*
-> > >  * Moved shared protocol details to CPM driver
-> > >  * Remove custom reset debugfs interface and .remove callback.
-> > >  * Remove per-SoC table; we only need naive translation of firmware I=
-Ds
-> > >=20
-> > >  drivers/reset/Kconfig            |   1 +
-> > >  drivers/reset/Makefile           |   1 +
-> > >  drivers/reset/google/Kconfig     |  11 +++
-> > >  drivers/reset/google/Makefile    |   2 +
-> > >  drivers/reset/google/reset-cpm.c | 154 +++++++++++++++++++++++++++++=
-++
-> > >  5 files changed, 169 insertions(+)
-> > >  create mode 100644 drivers/reset/google/Kconfig
-> > >  create mode 100644 drivers/reset/google/Makefile
-> > >  create mode 100644 drivers/reset/google/reset-cpm.c
-> > >=20
-[...]
-> > > diff --git a/drivers/reset/google/reset-cpm.c b/drivers/reset/google/=
-reset-cpm.c
-> > > new file mode 100644
-> > > index 000000000000..ef0863f25cac
-> > > --- /dev/null
-> > > +++ b/drivers/reset/google/reset-cpm.c
-> > > @@ -0,0 +1,154 @@
-[...]
-> > > +	if (lpcm_id > CPM_RST_ID_MAX)
-> >=20
-> > This looks a bit weird.
-> >=20
-> > Maybe add a CPM_LPCM_ID_MAX, directly use U8_MAX here, or rename the
-> > constant to not include RST_ID?
->=20
-> How about these (with the masks made 8-bit as they should be)?
->=20
->   FIELD_MAX(CPM_RST_LPCM_ID_MASK))
->   FIELD_MAX(CPM_RST_ID_MASK))
 
-Even better. I just got tripped up by the comparison between lpcm_id
-and what looked like the limit for rst_id.
+On Tue, 24 Nov 2026 16:03:35 -0800, Brian Norris wrote:
+> The Central Power Manager (CPM) is a co-processor on the Google Tensor
+> SoCs, as used on Pixel phones. CPM supports power-management and a
+> number of other features.
+> 
+> The Application Processor communicates with CPM over a pair of mailbox
+> channels. CPM provides clock, power-domain, reset, and interrupt
+> services.
+> 
+> Notable features of this binding:
+> 
+>  * Resets and interrupts have a naive mapping to their underlying
+>    resource on the remote (firmware) end, so they directly utilize the
+>    firmware indexing (LPCM ID + reset ID, #reset-cells = <2>; and
+>    interrupt ID, #interrupt-cells = <1>)
+> 
+>  * Clocks and power domains also map relatively directly to CPM firmware
+>    IDs (LPCM ID and object ID), but they have a more complicated
+>    hierarchy, non-uniform characteristics, and even covering multiple
+>    service protocols (especially for power-domains). So these use a
+>    1-cell identifier, leaving software to perform the DT-to-firmware
+>    mapping.
+> 
+> Notably, CPM manages other services that are not yet included in this
+> binding -- some attached PMICs, an RTC, and more. For simplicity, we
+> don't try to describe and support all features all at once.
+> 
+> Because it may be useful both for reviewers familiar with the downstream
+> Linux support for these devices, or for future developers looking at
+> adapting/improving/adding further features later on, it's worth noting
+> some major deviations from downstream bindings:
+> 
+>  * CPM does not sit on the soc bus, and does not have any IO/reg region
+>    of its own. The downstream bindings included some not-quite-related
+>    hardware resources in the same "device", to aid doing some similar
+>    things in the same driver. For instance, some power domains
+>    (specifically, the GPU) are not managed by CPM, and instead are left
+>    for direct-register-access. Such a domain should be described
+>    separately, and not within the CPM node.
+> 
+>  * Downstream bindings tended to describe every CPM-using service as its
+>    own node, with a (fake) mailbox-phandle back to the CPM node. We try
+>    as much as possible here to avoid separate nodes if we can help it.
+>    And see the next point:
+> 
+>  * Downstream bindings tended to describe every individual clock, reset,
+>    and power-domain as their own sub-node, with various
+>    software-describing properties as part of each node. These properties
+>    are inherent to the SoC, however, so we avoid sub-nodes and instead
+>    just provide appropriate #{clock,power-domain,reset}-cells, and leave
+>    the per-{power-domain,clock} properties to the driver.
+> 
+> Signed-off-by: Brian Norris <briannorris@chromium.org>
+> ---
+> 
+> Changes in v2:
+>  * Move bindings to power/, not soc/
+>  * Make binding prefix/suffix pattern consistent (no LGA_*; put type
+>    first (CLK_*, PD_*))
+>  * Consistent naming for dt-bindings headers
+>  * Drop unneeded IRQ number dt-binding header (these were simply naming
+>    documentation, at best; I inline these into the DTS instead)
+>  * Drop unneeded reset number dt-binding header (these were simply
+>    naming documentation; I move the macro definitions directly into the
+>    dts/ folder instead)
+>  * List properties in alphabetical order
+>  * Flatten clock IDs to 1 cell
+> 
+>  .../bindings/power/google,lga-cpm.yaml        |  68 +++++++
+>  include/dt-bindings/clock/google,lga-cpm.h    | 173 ++++++++++++++++++
+>  include/dt-bindings/power/google,lga-cpm.h    |  79 ++++++++
+>  3 files changed, 320 insertions(+)
+>  create mode 100644 Documentation/devicetree/bindings/power/google,lga-cpm.yaml
+>  create mode 100644 include/dt-bindings/clock/google,lga-cpm.h
+>  create mode 100644 include/dt-bindings/power/google,lga-cpm.h
+> 
 
-regards
-Philipp
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+
