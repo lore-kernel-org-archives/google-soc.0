@@ -1,89 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798273177;
-	b=GA/mHj1mqBI5P+dsSsCDbHuLlT2nLt1JRTqtiN40IIJ1EpD6/zJw1UfPAjrIugjRohm3
-	 QryjeZlBhEaKYP/VCN36vtkVNCHjE1Kr6lBdQV6bQCI+SxQPOeUCOvQoh5jZNEABU26kJ
-	 f0FzYKD9x2ci5tqGqxzJVubpCFSvIAN0SIirTOPFSRZoxXFRQ/W4k6RpQznRojrdWQaJt
-	 9uoEpZN9YG8A3jLZWd2FRYrOaHQKbGTN643bDovP8pN7AwMX1X3Ie3+fKX7TPhZiQr0gO
-	 AvNrjUNBNqc2q0Lc4iBosmGh/jwpj4x53wO73r6hd64fo0/a5XI7s1wVf2DXqsIqs4g==
+	t=1798273508;
+	b=GWITWke6pxWbxdRGpDFK1ID0f9jztNsotJoDwXb6V4SD4J0j73NebYE4RjfbLI1dgTe7
+	 i6QKbfZFhIkiax0uFDQ4JgrzVlrHab3cOTRLEzkPhQQSxs6293/fx7RO2CZ4psIyKxVy9
+	 SVeowUxdSpZmj/iASK2I6CIxrSUToxJybGrfYNEcAv/6O9baWNOXWXoIY/eFFGGQVhdLF
+	 V5/wT+K+hwYn2S82TGoTfxn5VfwXd76ZjX6Ohq7/FtHtL+g45RzAgtylrr/dCrl1KzcGn
+	 jfYkRLiS8D7hJZmXXOrS5JfHku4Bc24eHbROntZ+jkUV5IQQafh/rc97LLBa9AoSl9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798273177;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=WJXmEgZjg/wjH2efgUlBpH2Bh/pxZ/vvNrCq7CvMyb0=;
-	b=CncFG3l0O+HMyBiAnuAbjrLmSzo55mz5fF71F/zTW0miDrUmpAXGPjd+/rNfysvOaDTj
-	 SLF1BoOUYUg3/oiMxGeEmQu7/+h65dkMo5qVR7qJiDKBd044ToY/HjRu3GoDtFsiIjsmN
-	 8pUv58hAquJfIe4gQ2/kJHNOV6ung1SzKreDNZpojHMdNO35lysadyU0kYn9Lh8tL+/FU
-	 R6OIQ/X9i8hqt8W6waYvzowTgaiFse1aLGRYX5I9EraY+haSd6kGTSFmk2L8FHShfrUBB
-	 NqZ/W8/MpG+M8Oo6PwZMQj2MvDSaNv7A/HFMP1K6mtP0tVNwBUPK1VPq7NWc/ILosVg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798273508;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=+LzIz3i6L8QukRagb1x9gbUtdpnyMXh+BJf7AYhiKGc=;
+	b=z6LPUbxz25XVmtJKcgu6ouUJEFN6+LnjosYcMD7jlktEkrHkra21KTuzutn4NAm2obG7
+	 c4dRCGJHvKWAiihoDFUVoqMG29Xk0BeZPNe0eDfq2GGKZhmCXW7E+Qx7ktl2IzP4bE5hj
+	 ye3JATnM+v8CRvvEYulys88vvn0ZVKgDZSnr5Yl01QMBKJM58tKZoRm5iHBnADKZzYknD
+	 HegbFgr3rHWcUDfWDPEav4G8u41Le4Ajnu25Ohqi2uXtNJXZ4hm3Y6VGgnkbHKDAQxpx4
+	 Fl8WvoToeqCNuYIQnxxunyF0/myTx7OEhYEA3wJzJhajt1im9X3hhedwYkFUvilbpRw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=yWCX+uPw;
-	arc=none smtp.remote-ip=209.85.208.53
-Received: from mail-ed1-f53.google.com (mail-ed1-f53.google.com [209.85.208.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZLOxheTd;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62160606A31F
-	for <google-soc@lists.linux.dev>; Sat, 26 Dec 2026 08:19:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62160606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EA33606A31A;
+	Sat, 26 Dec 2026 08:25:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=yWCX+uPw
-Received: by mail-ed1-f53.google.com with SMTP id 4fb4d7f45d1cf-6da6da36764so443107a12.0
-        for <google-soc@lists.linux.dev>; Sat, 26 Dec 2026 00:19:37 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1798273176; x=1798877976; darn=lists.linux.dev;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=WJXmEgZjg/wjH2efgUlBpH2Bh/pxZ/vvNrCq7CvMyb0=;
-        b=yWCX+uPwfsKWAmovz5bNl89j3ddCvEqn+ZR6JgXKL/QfmTPQZit/CiC4e1uzE3p/f8
-         7zURGyALhg2GY9w5irp79gclbxgg/FTjUfz7EwDIT1HYfZcgYRdBveCBn9tfWF1NQZP1
-         cRFj85dJeLFOjtYJEDOGGI5VQorV7OMl9dlzqP6EHwa2cXbSBQ9DxA2Sj4FAdSmCuvnW
-         D0knWU9cATb78teEdP+RiyqC/JhZXbwuJKuUGhFjC1znswoLfrMFDamMTNfP80DSFnQ3
-         0B69dUGYkKhiOxvzeS6mhoaJ9YxhyRH06qfGRZknr6Dqt6Hm1XbfQosyI/1SQNLQ7nFY
-         LN5g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798273176; x=1798877976;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=WJXmEgZjg/wjH2efgUlBpH2Bh/pxZ/vvNrCq7CvMyb0=;
-        b=sBjvHCFsdB98KDGDiurZdU2N0mG+15lpN0j6aX2PBvTGpxBOBiREP8bb+OwSg454e8
-         N3kzQibmF9jPsqfQA8u8kWqBf5JfY14FmkqIMuKzV1oR1U8FI3jB7uFMkjb76GLSh4gx
-         R+WHMBSGuoAKv6pUL+IvuKVnIk2eMIweuthNC+y1fngm2qVGkGu3saAynuy5vEWJMaQa
-         Hll1vZcG9MunlQran2hs+8Uu7wCIgtEYOLPxjUVwIpTWaVkDg8NL5R9Ymi3dTqD4TvoT
-         3LfswndaK66+qNYSp6EOA7t3Laje/lRAJO/en/yS3GPh9PFiBSITbQesQR5Va3jeMsQa
-         WElA==
-X-Forwarded-Encrypted: i=1; AL+hErGSGk9rttquj3LHn7ZYivmLdWs0ZqdvfYEIfcpnda7l2bSbL8KkuqK3QYnpfYZ9dJckjD/p03DPQ6+r@lists.linux.dev
-X-Gm-Message-State: AB4q+uGynsw1tDujJz1PbxIz8IwKRBWTPtxCtXvkjJFcAxSKkb+o3d87
-	hsTzP/mCpfEOqzU3vZVpQ9nf/9RJIvdD4XlN1igg3h+DP70lt0qrvK2XROAQxSlawro=
-X-Gm-Gg: AZFdTZdsxEmHFNdLiqECTQSOkyV9FTr5AncK9vJjUZaH5mY4yXdTg1dcUINOSNTITFa
-	JlBqe+JvIf2gVtIXyxt9LaZ1rJBC0MgdI5mzZYXQ1MKEUWJtp2mf0r99NaXj8SjxrQi3QH5PrY9
-	ej9+f+34Ozf9r+90MIMv+1djEPeV/Fisrd12KNn1bTxVbjndEkwdvYhJY79j9dWWQu19ErmYw2k
-	c3a+ZrdVMb5S+RLeyMsZnjw73DBxs57mLoaDJjYbAvB8MoyJV7ER2BaIAw+0NCuuwdBX/bpQej8
-	AT6YFZ3DDK4pmjBYv/NceHwHTw1C4Nc8Yc0DMT7SfH5DO5dCLwbpaaqVcQaU2FsKhX/5nwl5KRi
-	9NEA8QEaPaX8AYkfPhkX+BAKCERjW14S7dgTONQ03PJT3vWjFe0/V7GMT6mI/jrLIoJ7NNF5cFu
-	R+LsFxe4eEdii2BU/RglCO3jzBtapsU6Dm+7/csiTs2vDE+K9+jqJwe1MLMlWKMbNhjYWlgDTQ8
-	x/QCPYocGSN9TEmSwVKlFwSwl05iZ2iU0F3tkxQxQ02yF+p3Rirsqdc8bJ5DsFcibXT/rKMhDyz
-	nDAz0AGyAw7Z6qG4iEnQQydtRhEnIpNmJbCRhG3J3fN6zUflkyT17fcCJkHCD/RBeqE66hMl6R0
-	HHRkaBIEYhpatgwp3+h9Vs+35RB//4XCDphUxR7o=
-X-Received: by 2002:a05:6402:c9f0:b0:6cf:bb9b:a1ad with SMTP id 4fb4d7f45d1cf-6d2fce4bda5mr7962377a12.6.1798273175768;
-        Sat, 26 Dec 2026 00:19:35 -0800 (PST)
-Received: from puffmais2.c.googlers.com (226.124.90.34.bc.googleusercontent.com. [34.90.124.226])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d47381a24fsm3257975a12.22.2026.12.26.00.19.34
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 00:19:34 -0800 (PST)
-From: =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
-Date: Sat, 26 Dec 2026 08:19:13 +0000
-Subject: [PATCH 15/15] scsi: ufs: dwc-google: enable AH8 controller power
- gating
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZLOxheTd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E08521F000D9;
+	Sat, 26 Dec 2026 08:25:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798273508;
+	bh=+LzIz3i6L8QukRagb1x9gbUtdpnyMXh+BJf7AYhiKGc=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=ZLOxheTdsZWLF/pGelMKlx/WSKg8tEk6wgWRCEO0L1BCj8PYEAL8mYiiompJMy3rk
+	 NnxO+dQw0a/Q05/SSjXj8vc3OdlOdIgg7Bb8AEwa538IPhspN3vKLegj3sUMac+Ysk
+	 lMz7J5byuHynr9ZyodicEIu1rSt5nEpGHsHVLggMTsYdyDIQqfKxyLiOacKrxqkNgM
+	 AeQiO7nA8J6Mt85qfKYIaZ8PNCIbd6rY8tzhnh2/FqL5cP09pj/LSDG7D/r5bHKVxh
+	 39qRvcstBYYsDDQN0iH+Edrvo7VQrG1vYxu33JOAMi0Li0ktOzx0yq4PrVcXVxstOX
+	 AHuriku2NHkvg==
+Message-ID: <sashiko-outbox-288735@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 10/15] scsi: ufs: dwc: export CPort connection setup
+Reply-To: sashiko-reviews@lists.linux.dev
+To: =?utf-8?b?QW5kcsOpIERyYXN6aWs=?= <andre.draszik@linaro.org>
+Cc: google-soc@lists.linux.dev, linux-scsi@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261226-blazer-ufs-v1-10-b40144510d55@linaro.org>
+References: <20261226-blazer-ufs-v1-0-b40144510d55@linaro.org>
+ <20261226-blazer-ufs-v1-10-b40144510d55@linaro.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: google-soc@lists.linux.dev
 List-Id: <google-soc.lists.linux.dev>
 List-Post: <mailto:google-soc@lists.linux.dev>
@@ -93,71 +60,66 @@ List-Unsubscribe: <mailto:google-soc+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:google-soc+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261226-blazer-ufs-v1-15-b40144510d55@linaro.org>
-References: <20261226-blazer-ufs-v1-0-b40144510d55@linaro.org>
-In-Reply-To: <20261226-blazer-ufs-v1-0-b40144510d55@linaro.org>
-To: Alim Akhtar <alim.akhtar@samsung.com>, 
- Bart Van Assche <bvanassche@acm.org>, Bean Huo <beanhuo@micron.com>, 
- Stanley Jhu <stanleyjhu@google.com>, 
- "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, 
- "Martin K. Petersen" <mkp@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Peter Griffin <peter.griffin@linaro.org>, 
- Tudor Ambarus <tudor.ambarus@linaro.org>, 
- Pedro Sousa <pedrom.sousa@synopsys.com>, 
- Philipp Zabel <p.zabel@pengutronix.de>
-Cc: Juan Yescas <jyescas@google.com>, kernel-team@android.com, 
- google-soc@lists.linux.dev, linux-scsi@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
-X-Mailer: b4 0.15.2
+Date: Sat, 26 Dec 2026 08:25:07 +0000
 
-Enable host controller power gating during Auto-Hibern8 on Tensor G5 by
-setting LP_AH8_POWER_GATING_EN in REG_BUSTHRTL.
+Thank you for your contribution! Sashiko AI review found no new issues
+in this patch, but noticed 1 related pre-existing issue it does not
+introduce:
+- [High] scsi: ufs: dwc: unnormalized positive UIC errors in
+  ufshcd_dwc_link_startup_notify() [1]
+--
 
-Because controller power gating in Hibern8 loses submission queue
-runtime state, Auto-Hibern8 must stay disabled while stopping a
-submission queue to abort a command. UFSHCD_QUIRK_AH8_BREAKS_SQ_ABORT
-is already set.
+commit 9047f8db3906800887a3c444bd1887e7870f313a
+Author: Andr=C3=A9 Draszik <andre.draszik@linaro.org>
 
-Keep LP_POWER_GATING_EN cleared, as controller power gating during
-software-initiated Hibern8 can cause controller register reads to time
-out on the interconnect.
+scsi: ufs: dwc: export CPort connection setup
 
-Keep M-PHY power gating (MPHY_CBULPH8) cleared as well. M-PHY power
-gating discards bootloader CDR gain settings and this driver does not
-redo M-PHY initialization yet, so enabling it can stall subsequent power
-mode changes on host reset or error recovery.
+This commit exports ufshcd_dwc_connection_setup() and adds a
+host_id_valid parameter to control local N_DEVICEID_VALID and peer
+T_PEERDEVICEID, while keeping ufshcd_dwc_link_startup_notify()
+programming the same attributes as before.
 
-Signed-off-by: André Draszik <andre.draszik@linaro.org>
----
- drivers/ufs/host/ufs-dwc-google.c | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+> diff --git a/drivers/ufs/host/ufshcd-dwc.c b/drivers/ufs/host/ufshcd-dwc.c
+> index fa6ef641e4c11..26c66da3a0763 100644
+> --- a/drivers/ufs/host/ufshcd-dwc.c
+> +++ b/drivers/ufs/host/ufshcd-dwc.c
+> @@ -125,9 +125,29 @@ static int ufshcd_dwc_link_is_up(struct ufs_hba *hba)
+>  	return 1;
+>  }
+> =20
+> +static int ufshcd_dwc_setup_cport(struct ufs_hba *hba, u8 peer,
+> +				  u32 dev_id, u32 dev_id_valid, u32 peer_dev_id)
+> +{
+> +	const struct ufshcd_dme_attr_val attrs[] =3D {
+> +		{ UIC_ARG_MIB(T_CONNECTIONSTATE), 0, peer },
+> +		{ UIC_ARG_MIB(N_DEVICEID), dev_id, peer },
+> +		{ UIC_ARG_MIB(N_DEVICEID_VALID), dev_id_valid, peer },
+> +		{ UIC_ARG_MIB(T_PEERDEVICEID), peer_dev_id, peer },
+> +		{ UIC_ARG_MIB(T_PEERCPORTID), 0, peer },
+> +		{ UIC_ARG_MIB(T_TRAFFICCLASS), 0, peer },
+> +		{ UIC_ARG_MIB(T_CPORTFLAGS), 0x6, peer },
+> +		{ UIC_ARG_MIB(T_CPORTMODE), 1, peer },
+> +		{ UIC_ARG_MIB(T_CONNECTIONSTATE), 1, peer },
+> +	};
+> +
+> +	return ufshcd_dwc_dme_set_attrs(hba, attrs, ARRAY_SIZE(attrs));
+> +}
 
-diff --git a/drivers/ufs/host/ufs-dwc-google.c b/drivers/ufs/host/ufs-dwc-google.c
-index f706427fa373..d13d7948ae73 100644
---- a/drivers/ufs/host/ufs-dwc-google.c
-+++ b/drivers/ufs/host/ufs-dwc-google.c
-@@ -413,8 +413,14 @@ static int ufs_dwc_google_link_startup_post(struct ufs_hba *hba)
- 	if (ret)
- 		return ret;
- 
-+	/*
-+	 * Power gate the controller in Auto-Hibern8 only. Power gating during
-+	 * software-initiated Hibern8 can cause controller register reads to
-+	 * time out on the interconnect.
-+	 */
- 	val = ufshcd_readl(hba, REG_BUSTHRTL);
--	val &= ~(LP_AH8_POWER_GATING_EN | LP_POWER_GATING_EN);
-+	val |= LP_AH8_POWER_GATING_EN;
-+	val &= ~LP_POWER_GATING_EN;
- 	ufshcd_writel(hba, val, REG_BUSTHRTL);
- 
- 	return 0;
+[Severity: High]
+This problem wasn't introduced by this patch, but ufshcd_dwc_dme_set_attrs()
+returns raw positive UIC error codes unchanged [1], and exporting
+ufshcd_dwc_connection_setup() now exposes external callers to the same
+behavior as ufshcd_dwc_link_startup_notify().
 
--- 
-2.98.0.rc2.307.g244b56dba8-goog
+When a DME attribute write fails, ufshcd_dme_set_attr() can return a
+positive UIC error value such as UIC_COMMAND_RESULT_GENERIC_FAILURE instead
+of a negative errno.  Callers checking for negative error codes will treat
+that positive return as success and continue with an unconfigured link.
 
+Should ufshcd_dwc_dme_set_attrs() normalize positive UIC errors to -EIO?
+
+[1] https://sashiko.dev/#/bug/linux-5260ddb8-543d-4c4f-87b4-1451c5261067
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261226-blazer-ufs=
+-v1-0-b40144510d55@linaro.org?part=3D10
