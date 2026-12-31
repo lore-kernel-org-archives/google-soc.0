@@ -1,57 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798628642;
-	b=wd57IQxM/ehj4udPly2G9A8cj+X0rQJgz/tr9Uee3pSff/WAKKHGoGsBIoJ6oscoRonx
-	 ofjowA2NOsguWmf1ic4mFHk2ZVqvNvB45H1GU9/cd4hTT5xCnO4vzbq04/gN0Hs/pyhu2
-	 HNXJFJo4lQZI64xK+hNTVS2qhbhQ1t51uWSeWSNJmaCG3I6vyaLPmfTpFUQeCXT6qa7f5
-	 Wyde9qRo+iVhlQ2lWTWkPNtAVSWQtHOfs91qv+a0KJ8ROEgvj9qjIcgoe2zYNm40B2fOb
-	 kOFn/mQPNF2POrYX5Y+ryBi0TSAZB7m7zEP667xeiTgqrkiAbnaj2dKE71jFIZwZyTg==
+	t=1798705215;
+	b=GCs7jI0a1lRiEA81+SMnUAItJCUBLwvcKSCiVTzSOWxJeXqKRDHpBvOlgvT7Z7xAvS+Q
+	 GjktZ+qG87gwm4jY1XUtxpXFn+fszFquj0TrU288bvkoPIpl3Mz249znKZUF5MwcbOyVz
+	 ga4J7QQn2ZJLMxSlA/M/Ey5DCqbkedlcszOwoIhtdU8oJzVXj8Slev9cGtUMdY85Hz4t/
+	 fMzpKvRjoev4TPc9/YmOwI9xbrZvO1vOiEtcQ24iYW0BJzdLd4HRMBuWBcv1WiR6il99i
+	 8elFh6UuQoDCW6OPGC5TX+s0fx1lVkpf8Q1cAPkIR6jxSGXG5BNp5EFBLFkAYMUYtaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798628642;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=f0c+ALYK+zs/L0fMRUFw2MgmD1trvffbPuo7lZsJpIM=;
-	b=hVRyVC24Sk1xWSBO8JdofyPKX5cIoTl6VV/5SxWZvrR9DhBRly6Lha2bwLfA5HS4CF5I
-	 vycd2UkPpVtM+4svK2EZH0IjKQWsk8Uk5XLARxVIuM7lqyZnza8H9RxdRrUun2DBVcmF8
-	 aOSEuzCpKo8zTpztQJyOCEpS1B+dIHSa673mFVLJORhPS7zbJWfeo99CGtgeX70zwd3PW
-	 ZEurQHQTJqp9GlGXiuBtYfLcnAbepKx0rzEVsE0Nn/Tad+kHmVTpCAGd+wbf+3v4oG+sJ
-	 M0FMRCYHGNzS+B4o2N6ZJM0wmUqq61xxtHR5xJDUxfPzis9/XkxKhAiKbMAo53ooHVw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798705215;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=KyIfkAKjq9TXs3aeTLW8AxP9cTzeU3T2s0/E03W9rPk=;
+	b=lV5cKbRSRb8wiqumNLDCvLbVWFNo8UNYR4wAAaRwfcxD0EvF0niOSxWj1RqmNe8AzF7I
+	 +Pj+ssWpgJk1OMo9df8dXoodgXy7PBZpna667iD0UzNpJGEAfO0rg7Je41OwfFQJofekn
+	 goq79h7U4Cqp5XKkG2J76yUbu1WUvdxlwQQ/UIenQ6Vu+6smuuY5sKuJu23CVp+fNeOwB
+	 vp7x6jM5C0xaFU4LuLMQknWTfAuBJIRS8tdeozwxcXAOmyhuBIuoKx+Y69GcfsWMV9nwC
+	 LKn8Hb/awXLPXrcaQbBoTn+1HRRr7FNJLfTzLZd3ngCelHW41rL5XBO1qs2qiQ5ey0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CP1ZNCSl;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gfjs7LQ1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93F68606A31F;
-	Wed, 30 Dec 2026 11:04:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 480B8606A31F;
+	Thu, 31 Dec 2026 08:20:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CP1ZNCSl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E965B1F000D9;
-	Wed, 30 Dec 2026 11:04:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gfjs7LQ1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD2961F000DA;
+	Thu, 31 Dec 2026 08:20:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798628642;
-	bh=f0c+ALYK+zs/L0fMRUFw2MgmD1trvffbPuo7lZsJpIM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=CP1ZNCSlUF9EB2eC5tvmMy0tdttzINs88csEsi2+YhTc6cs8PsGl7Hp0BTC5nsrrK
-	 VojfUPdj7Obd/tCuD8JUc7Nu02ElTinDIL/+S6CSPyfcjM/9hrhdmalT7wt847E4ae
-	 6qyfQ12tcR2vUvSVWpPzZbiHeGzwIn58TWBC7xcYJFENUGyMhdP0ibafmAHwG/jIQK
-	 GVXZjBZg32d6aQ5eiffMMgaKvrxBQp8lqZyEmFQONYzrODuw9OZK3TSec82wayK6Ng
-	 zynUVDjbWopapW0FjRFbhUoEtt2DBZEQQgY5gf/RErUwhXuZ8cDYNLKHG9dqA/kfDb
-	 Gjq2Nb5JlU40g==
-Message-ID: <sashiko-outbox-292741@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 14/15] scsi: ufs: dwc-google: enable per-queue MCQ
- IRQs
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?QW5kcsOpIERyYXN6aWs=?= <andre.draszik@linaro.org>
-Cc: google-soc@lists.linux.dev, linux-scsi@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261230-blazer-ufs-v2-14-e7a333deffb9@linaro.org>
+	s=k20260515; t=1798705214;
+	bh=KyIfkAKjq9TXs3aeTLW8AxP9cTzeU3T2s0/E03W9rPk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Gfjs7LQ1lPcEBg3We0xHZtimj5HTEsng4tF3JenXsiFD17tMZocetImQcIX3uY/Aq
+	 ixvtEzruEwwQPb4qMdoLxmLoMSDYXMckCuBZX+VYD11oOubkhsGzReoU1aEDz0QEzu
+	 xhnPDAUsopLD6qG0say3RlYyp9yiuEdM0bZyChQ3kYiPe3da6DUY0TPU3qerEu6IID
+	 WIwMz3/XlEnnKiaQgh+KYmT8lstMcDHXjUUkSMQfwcQfuRGIpI0pS6vgaGo6gtj34q
+	 f1i0fltTp4k1iidvJojoqPqnerGSzNID2ykg/5baITVrXBZjsLoxR7IQmxhpkf2zqy
+	 7Xc+c4/4TC3Vg==
+Date: Thu, 31 Dec 2026 09:20:10 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: =?utf-8?B?QW5kcsOp?= Draszik <andre.draszik@linaro.org>
+Cc: Alim Akhtar <alim.akhtar@samsung.com>, 
+	Bart Van Assche <bvanassche@acm.org>, Bean Huo <beanhuo@micron.com>, 
+	Stanley Jhu <stanleyjhu@google.com>, "James E.J. Bottomley" <James.Bottomley@hansenpartnership.com>, 
+	"Martin K. Petersen" <mkp@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Peter Griffin <peter.griffin@linaro.org>, Tudor Ambarus <tudor.ambarus@linaro.org>, 
+	Philipp Zabel <p.zabel@pengutronix.de>, Juan Yescas <jyescas@google.com>, kernel-team@android.com, 
+	google-soc@lists.linux.dev, linux-scsi@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH v2 02/15] scsi: ufs: dt-bindings: add google,lga-ufs
+Message-ID: <20261231-silky-iguana-of-philosophy-0dfa40@quoll>
 References: <20261230-blazer-ufs-v2-0-e7a333deffb9@linaro.org>
- <20261230-blazer-ufs-v2-14-e7a333deffb9@linaro.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+ <20261230-blazer-ufs-v2-2-e7a333deffb9@linaro.org>
 X-Mailing-List: google-soc@lists.linux.dev
 List-Id: <google-soc.lists.linux.dev>
 List-Post: <mailto:google-soc@lists.linux.dev>
@@ -61,79 +65,24 @@ List-Unsubscribe: <mailto:google-soc+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:google-soc+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 11:04:01 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <20261230-blazer-ufs-v2-2-e7a333deffb9@linaro.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] scsi: ufs: dwc-google: cpuhp cleanup skipped after
-  ufshcd_wl_shutdown()
---
-
-commit 57c13f7470b729e2bef087fb7beb6a192ebf5311
-Author: Andr=C3=A9 Draszik <andre.draszik@linaro.org>
-
-scsi: ufs: dwc-google: enable per-queue MCQ IRQs
-
-This commit adds per-queue MCQ completion interrupt support for Tensor G5,
-requesting one interrupt per non-poll hardware queue and using a CPU
-hotplug callback to maintain per-queue IRQ affinity.
-
-> diff --git a/drivers/ufs/host/ufs-dwc-google.c b/drivers/ufs/host/ufs-dwc=
--google.c
-> index 0bca8346eb406..bba31304ff62b 100644
-> --- a/drivers/ufs/host/ufs-dwc-google.c
-> +++ b/drivers/ufs/host/ufs-dwc-google.c
-
-[ ... ]
-
-> @@ -241,7 +330,17 @@ static int ufs_dwc_google_init(struct ufs_hba *hba)
->  static void ufs_dwc_google_exit(struct ufs_hba *hba)
->  {
->  	struct ufs_dwc_google_host *host =3D ufshcd_get_variant(hba);
-> +	unsigned int i;
+On Wed, Dec 30, 2026 at 10:43:07AM +0000, Andr=C3=A9 Draszik wrote:
 > +
-> +	if (host->cpuhp_registered) {
-> +		cpuhp_state_remove_instance_nocalls(ufs_dwc_google_cpuhp_state,
-> +						    &host->cpuhp_node);
-> +		host->cpuhp_registered =3D false;
-> +		for (i =3D 0; i < host->nr_cq_irqs; i++)
-> +			free_cpumask_var(host->cq_irqs[i].affinity);
-> +	}
-> =20
-> +	ufs_dwc_google_enable_cq_irqs(host, false);
->  	gpiod_set_value_cansleep(host->reset, 1);
->  }
+> +  limit-gear-rate:
+> +    const: rate-b
+> +
+> +  limit-hs-gear:
+> +    maximum: 5
 
-[Severity: Medium]
-Can host->cpuhp_node remain on the global CPU hotplug list after devres
-frees host?
+Compatible implies these two above.
 
-During system shutdown or reboot, device_shutdown() runs
-ufshcd_wl_shutdown() on the child SCSI WLUN, which clears hba->is_powered.
-If the platform device is then unbound or the module is unloaded before
-the system halts, ufshcd_hba_exit() skips ufshcd_vops_exit():
+b4 diff fails here, tried with dependencies, without, etc., so tricky to
+say why review was removed. I also did not find reason in the changelog.
 
-CPU0 (shutdown)               CPU1 (unbind / rmmod)
-device_shutdown()
-  ufshcd_wl_shutdown()
-    hba->is_powered =3D false
-  device_unlock(...)
-                              __device_release_driver()
-                                ufshcd_remove() -> ufshcd_hba_exit()
-                                  /* !hba->is_powered: skips vops->exit */
-                                devres_release_all()
-                                  kfree(host)  <-- cpuhp_node still linked
+Best regards,
+Krzysztof
 
-A subsequent CPU online transition hits a use-after-free on host and
-host->cq_irqs in ufs_dwc_google_cpu_online(), module unload triggers
-WARN(!hlist_empty(&sp->list)) in __cpuhp_remove_state_cpuslocked(), and
-the affinity cpumasks leak under CONFIG_CPUMASK_OFFSTACK=3Dy.
-
-Registering a devm_add_action_or_reset() callback in
-ufs_dwc_google_init_cq_irq_affinity() to remove host->cpuhp_node and free
-the affinity cpumasks would ensure teardown runs before devres frees host
-regardless of hba->is_powered.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230-blazer-ufs=
--v2-0-e7a333deffb9@linaro.org?part=3D14
